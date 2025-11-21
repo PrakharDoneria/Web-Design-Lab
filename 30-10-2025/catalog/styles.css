@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
+body {
+  font-family: 'Anton', sans-serif;
+  background: #f7f7f7;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+.catalog {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 250px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  position: relative;
+}
+
+.product:hover {
+  transform: scale(1.03);
+}
+
+.product img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+.price {
+  color: #28a745;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.desc {
+  color: #555;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.add-to-cart-wrapper {
+  margin-top: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.add-to-cart-wrapper input[type="checkbox"] {
+  display: none;
+}
+
+.add-to-cart-label {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s, transform 0.3s;
+}
+
+.add-to-cart-label:hover {
+  background-color: #0056b3;
+  transform: scale(1.05);
+}
+
+.add-to-cart-wrapper input[type="checkbox"]:checked + .add-to-cart-label {
+  background-color: #28a745;
+  pointer-events: none;
+  transform: scale(1);
+  color: transparent;
+  position: relative;
+}
+
+.add-to-cart-wrapper input[type="checkbox"]:checked + .add-to-cart-label::after {
+  content: "Added to Cart";
+  color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: fadeIn 0.4s pop-in forwards;
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
